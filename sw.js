@@ -3,7 +3,7 @@
    يحفظ ملفات المفكرة والخطوط فقط لتعمل بدون إنترنت من أول فتح. لا يقرأ بياناتكِ ولا يرسلها؛
    بياناتكِ تبقى في متصفحكِ (localStorage وIndexedDB).
    عند نشر إصدار جديد غيّري رقم CACHE حتى تُحذف النسخة القديمة من الذاكرة المؤقتة. */
-const CACHE = 'mofakirati-2027-v34';
+const CACHE = 'mofakirati-2027-v35';
 const FONTS = 'mofakirati-fonts-v1';
 const CORE = ['./index.html', './manifest.json', './icon-180.png', './icon-512.png', './manifest-en.json']; // الرسومات مدمجة داخل index.html
 const isFont = u => /^https:\/\/fonts\.(googleapis|gstatic)\.com\//.test(u);
@@ -78,6 +78,8 @@ self.addEventListener('fetch', e => {
     const hit = (await cache.match(req, { ignoreSearch: true })) || (req.mode === 'navigate' ? await cache.match('./index.html') : undefined);
     const net = fetch(req).then(res => { if (res.ok) cache.put(req, res.clone()); return res; });
     if (!hit) return net.catch(() => Response.error());
+    // تبديل اللغة (?sw=c): النسخة المحفوظة فورًا بلا انتظار، والتحديث يكمل في الخلفية
+    if (url.searchParams.get('sw') === 'c') { net.catch(() => {}); return hit; }
     // توجد نسخة محفوظة: ننتظر الشبكة ٤ ثوانٍ كحد أقصى ثم نعرض المحفوظة (والتحديث يكتمل في الخلفية)
     return Promise.race([net, new Promise(r => setTimeout(() => r(hit), 4000))]).catch(() => hit);
   })());
