@@ -4899,8 +4899,8 @@ function apply61(){const s=DB.settings,p=P61.find(x=>x[0]===(s.pal61||OLD[s.acce
  html[data-theme=dark]:root{--desk:#1B1916!important;--bg:#1B1916!important;--paper:#27231F!important;--edge:#332E28!important;--card:#2F2A25!important;--cs:#2F2A25!important;--line:#403931!important;
  --rose:color-mix(in srgb,${ac} 55%,#fff)!important;--sage:color-mix(in srgb,${ac} 55%,#fff)!important;--gold:color-mix(in srgb,${ac} 55%,#fff)!important;--rose-bg:color-mix(in srgb,${ac} 22%,#27231F)!important;--sage-bg:color-mix(in srgb,${ac} 14%,#27231F)!important;
  --on-acc:#1B1916!important;--rose-tx:color-mix(in srgb,${ac} 55%,#fff)!important;--gold-tx:color-mix(in srgb,${ac} 55%,#fff)!important;--sage-tx:color-mix(in srgb,${ac} 55%,#fff)!important}
-
-`;
+ .bt{--tc:color-mix(in srgb,var(--rose) 22%,var(--paper))!important;color:var(--tx)!important}.bt.on{--tc:var(--rose)!important;color:var(--on-acc)!important}
+ #mstrip button{--mt:color-mix(in srgb,var(--rose) 22%,var(--paper))!important;color:var(--tx)!important}#mstrip button.on{--mt:var(--rose)!important;color:var(--on-acc)!important}`;
  const f=FF34.find(x=>x[0]===s.fontFamily)||FF34[0];
  if(f[3]){let l=document.getElementById('ff61');if(!l){l=document.createElement('link');l.id='ff61';l.rel='stylesheet';document.head.appendChild(l)}
   const h=`https://fonts.googleapis.com/css2?family=${f[3]}:wght@400;700&display=swap`;if(l.href!==h)l.href=h}}
@@ -5097,10 +5097,6 @@ const css=document.createElement('style');css.textContent=`
 .hp65 ol{margin:0;padding-inline-start:0;list-style:none;display:grid;gap:8px}
 .hp65 li{display:flex;gap:10px;align-items:center;font-size:13.5px;line-height:1.5}
 .hp65 li svg{flex:none;width:54px;height:78px}
-/* تبويبات الدفتر وشريط الشهور: ألوانها الأصلية مهما تغيّر لون الأجندة */
-:root{--tabp65:#FCF7EB}html[data-theme=dark]{--tabp65:#2B2620}
-#tabs .bt:not(.on):not(:hover){background:color-mix(in srgb,var(--tc) 72%,var(--tabp65))}
-#mstrip button:not(.on){background:color-mix(in srgb,var(--mt) 70%,var(--tabp65))}
 `;document.head.appendChild(css);
 
 const VB=()=>data('vboard27',()=>({items:[]})),LIB=()=>data('mystk65',()=>({list:[]})).list;
