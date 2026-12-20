@@ -3,7 +3,7 @@
    يحفظ ملفات المفكرة والخطوط فقط لتعمل بدون إنترنت من أول فتح. لا يقرأ بياناتكِ ولا يرسلها؛
    بياناتكِ تبقى في متصفحكِ (localStorage وIndexedDB).
    عند نشر إصدار جديد غيّري رقم CACHE حتى تُحذف النسخة القديمة من الذاكرة المؤقتة. */
-const CACHE = 'mofakirati-2027-v44';
+const CACHE = 'mofakirati-2027-v46';
 const FONTS = 'mofakirati-fonts-v1';
 const CORE = ['./index.html', './manifest.json', './icon-180.png', './icon-512.png', './manifest-en.json']; // الرسومات مدمجة داخل index.html
 const isFont = u => /^https:\/\/fonts\.(googleapis|gstatic)\.com\//.test(u);

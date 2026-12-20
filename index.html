@@ -5769,6 +5769,113 @@ const all=()=>document.querySelectorAll('#main .tabs').forEach(chk);
 new MutationObserver(()=>requestAnimationFrame(all)).observe(document.documentElement,{childList:true,subtree:true});
 document.addEventListener('scroll',e=>{const t=e.target;if(t.classList&&t.classList.contains('tabs'))chk(t)},true);addEventListener('resize',all);})();
 </script>
+<style id="p74">/* PART 74: خانات التاريخ + تمرير لوحتي 2027 + أزرارها + لوحة التصميم على الآيباد واللابتوب */
+/* التاريخ والوقت: نفس عرض باقي الخانات، والنص المعروض بلغة المفكرة */
+.dt74{position:relative;display:block;min-width:0;max-width:100%}
+.dt74>input{width:100%;max-width:100%;min-width:0;box-sizing:border-box;color:transparent!important;-webkit-text-fill-color:transparent!important}
+.dt74>input::-webkit-datetime-edit{color:transparent!important;-webkit-text-fill-color:transparent!important}
+.dt74>.dt74v{position:absolute;top:0;bottom:0;display:flex;align-items:center;pointer-events:none;white-space:nowrap;overflow:hidden;color:var(--tx);font:inherit;unicode-bidi:isolate}
+@supports (-webkit-touch-callout:none){.dt74>input{-webkit-appearance:none;appearance:none;display:block}}
+/* حركة قلب الصفحة المنتهية كانت تحبس شاشة التعديل داخل الصفحة بعد التنقل بين التبويبات */
+html.vbfs-open :is(#app,#book,#sheet,#main){animation:none!important}
+/* لوحتي 2027: لمس عنصر غير مختار يمرّر الصفحة، والمختار فقط يتحرك */
+#vb .vbi:not(.sel){touch-action:pan-y!important}
+#vb:has(.vbi.sel){touch-action:pan-y!important}
+#vb .vbi.sel{touch-action:none!important}
+#vb .vbi{-webkit-touch-callout:none}
+/* الأزرار: صفوف مرتبة، كل زر في سطر واحد وبنفس الارتفاع */
+#vb-home.vbfs .vb-bar{flex-wrap:wrap!important;overflow:visible!important;gap:8px;justify-content:flex-start}
+#vb-home.vbfs .vb-bar>:not(#vb-stk){flex:none!important;white-space:nowrap!important;min-height:40px;width:auto!important;max-width:100%;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box}
+/* الجوال: مساحة التعديل تتمرر، و«تم» تبقى ظاهرة فوق */
+@media (max-width:767.98px){
+ #vb-home.vbfs{overflow-y:auto!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+ #vb-home.vbfs .fs72{position:sticky;top:calc(-1 * (env(safe-area-inset-top,0px) + 8px));z-index:7;background:var(--card,#fff);padding:calc(env(safe-area-inset-top,0px) + 8px) 0 6px;margin-top:calc(-1 * (env(safe-area-inset-top,0px) + 8px))}
+ #vb-home.vbfs #vb{width:100%!important}
+}
+/* الآيباد واللابتوب: التعديل داخل صفحة الدفتر، اللوحة في الوسط والأدوات بجانبها */
+@media (min-width:768px){
+ #vb-home.vbfs{position:relative!important;inset:auto!important;z-index:auto!important;border-radius:inherit!important;padding:18px!important;overflow:visible!important;
+  display:grid!important;grid-template-columns:minmax(0,1fr) minmax(220px,300px);grid-template-areas:"top top" "board bar" "board tools" "board stk" "board .";grid-template-rows:auto auto auto auto 1fr;column-gap:20px;align-items:start}
+ #vb-home.vbfs .fs72{grid-area:top;margin:0 0 12px}
+ #vb-home.vbfs .vb-bar{grid-area:bar;margin:0 0 10px;align-content:flex-start}
+ #vb-home.vbfs #vbt65{grid-area:tools;margin:0 0 10px}
+ #vb-home.vbfs #vb{grid-area:board;justify-self:center;width:min(100%,calc((100vh - 150px) * var(--vbar)))!important;margin:0!important}
+ #vb-home.vbfs #vb-stk{position:static!important;inset:auto!important;max-height:50vh;width:auto}
+ #vb-home.vbfs .vb-bar:has(#vb-stk.on){grid-row:2/5}
+}
+</style>
+<script>/* PART 74 */
+(()=>{
+/* ---- التاريخ والوقت بلغة المفكرة ---- */
+const en=()=>document.documentElement.lang==='en';
+window.__ios74=CSS.supports('-webkit-touch-callout','none');
+const fmt=i=>{const v=i.value;if(!v)return '';try{
+ if(i.type==='time'){const [h,m]=v.split(':').map(Number);const d=new Date(2000,0,1,h,m);return new Intl.DateTimeFormat(en()?'en-GB':'ar-EG',{hour:'numeric',minute:'2-digit',hour12:!en()}).format(d)}
+ const [y,mo,da]=v.split('-').map(Number);const d=new Date(y,mo-1,da);return new Intl.DateTimeFormat(en()?'en-GB':'ar-EG',{day:'numeric',month:en()?'short':'long',year:'numeric'}).format(d)}catch(e){return v}};
+const show=i=>{const s=i.parentElement&&i.parentElement.querySelector(':scope>.dt74v');if(s)s.textContent=fmt(i)};
+const wrap=i=>{if(i.dataset.dt74||i.closest('.lpc,.keep61,.lch'))return;i.dataset.dt74='1';const w=document.createElement('span');w.className='dt74';
+ const cs=getComputedStyle(i),pw=i.parentElement.clientWidth-parseFloat(getComputedStyle(i.parentElement).paddingLeft)-parseFloat(getComputedStyle(i.parentElement).paddingRight);if(cs.display!=='block'&&i.offsetWidth<pw*.9)w.style.display='inline-block';
+ /* نفس ارتفاع أقرب خانة اختيار أو نص في نفس البطاقة */
+ const box=i.closest('.card,form,#dlg'),ref=box&&box.querySelector('select,input[type=text],input:not([type])');if(ref&&ref.offsetHeight)i.style.height=ref.offsetHeight+'px';
+ i.parentNode.insertBefore(w,i);w.appendChild(i);const s=document.createElement('span');s.className='dt74v';s.setAttribute('aria-hidden','true');
+ const ic=cs.direction==='rtl'?'left':'right',ot=ic==='left'?'right':'left';s.style[ic]=(window.__ios74?parseFloat(cs['padding-'+ic])||12:36)+'px';s.style[ot]=(parseFloat(cs['padding-'+ot])||12)+'px';s.style.justifyContent='flex-start';s.style.direction=getComputedStyle(document.body).direction;s.style.fontSize=cs.fontSize;w.appendChild(s);show(i)};
+const all=()=>document.querySelectorAll('input[type=date]:not([data-dt74]),input[type=time]:not([data-dt74])').forEach(wrap);
+new MutationObserver(all).observe(document.documentElement,{childList:true,subtree:true});all();
+document.addEventListener('input',e=>{if(e.target.dataset&&e.target.dataset.dt74)show(e.target)},true);
+document.addEventListener('change',e=>{if(e.target.dataset&&e.target.dataset.dt74)show(e.target)},true);
+/* ---- لوحتي 2027: باللمس، العنصر غير المختار لا يتحرك إلا بالضغط المطوّل ---- */
+let lp=null,hold=false;
+document.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'||!e.isTrusted)return;const n=e.target.closest&&e.target.closest('#vb .vbi');
+ if(!n||n.classList.contains('sel')||!window.__vbFS||e.target.closest('textarea,input,[data-vb],.ctl,.h61'))return;
+ e.stopImmediatePropagation();clearTimeout(lp&&lp.t);
+ lp={n,x:e.clientX,y:e.clientY,id:e.pointerId,type:e.pointerType,moved:false,t:setTimeout(()=>{if(!lp||lp.moved)return;hold=true;const o=lp;lp=null;
+  /* ضغط مطوّل: يُختار العنصر ويبدأ تحريكه مباشرة */
+  o.n.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,cancelable:true,composed:true,pointerId:o.id,pointerType:o.type,clientX:o.x,clientY:o.y,isPrimary:true,button:0,buttons:1}));},450)}},true);
+document.addEventListener('pointermove',e=>{if(lp&&e.pointerId===lp.id&&Math.hypot(e.clientX-lp.x,e.clientY-lp.y)>8){lp.moved=true;clearTimeout(lp.t);lp=null}},true);
+const up=e=>{if(lp&&e.pointerId===lp.id){clearTimeout(lp.t);const n=lp.n;lp=null;
+  /* لمسة قصيرة: تختار العنصر فقط */
+  if(e.type==='pointerup'){const B=n.closest('#vb');if(B&&B._sel)B._sel(n)}}
+ hold=false};
+document.addEventListener('pointerup',up,true);document.addEventListener('pointercancel',up,true);
+document.addEventListener('touchmove',e=>{if(hold)e.preventDefault()},{passive:false,capture:true});
+/* ---- الآيباد واللابتوب: التعديل داخل الدفتر، فلا نغطي الصفحة ---- */
+const wide=()=>matchMedia('(min-width:768px)').matches;
+const fix=()=>{if(!window.__vbFS)return;document.documentElement.classList.toggle('vbfs-open',!wide())};
+const bH=Pages.home;Pages.home=function(){const r=bH.apply(this,arguments);fix();if(window.__vbFS&&wide()){const S=document.getElementById('vb-home');if(S&&!window.__vb74){window.__vb74=1;requestAnimationFrame(()=>S.scrollIntoView({block:'start'}))}}if(!window.__vbFS)window.__vb74=0;return r};
+addEventListener('resize',fix);
+})();
+</script>
+<style id="p75">/* PART 75: التبويبات الجانبية (لابتوب/شاشة عريضة فقط) */
+/* بالإنجليزي التبويبات على يمين الدفتر: الكرفات للخارج والخط المستقيم للداخل، مثل العربي بالضبط */
+@media (min-width:821px){
+ html[dir=ltr] #tabs .bt{border-radius:0 14px 14px 0}
+ html[dir=ltr] #tabs .bt:hover{transform:translateX(4px)}
+ html[dir=ltr] #tabs .bt.on{transform:translateX(10px)}
+}
+</style>
+<script>/* PART 75: الكلمة الطويلة فقط: تصغر بكسل واحد بالكثير لتدخل في سطر، وإلا تنقسم سطرين بنفس الحجم (أقل شي ١٣ للخطوط العريضة جدًا) وبنفس ارتفاع التبويب */
+(()=>{const MIN=13,GAP=14;
+const tw=b=>{const r=document.createRange();r.selectNodeContents(b);return r.getBoundingClientRect().width};
+const th=b=>{const r=document.createRange();r.selectNodeContents(b);return r.getBoundingClientRect().height};
+const mw=b=>{const r=document.createRange();r.selectNodeContents(b);return Math.max(0,...[...r.getClientRects()].map(x=>x.width))};
+const lines=b=>{const r=document.createRange();r.selectNodeContents(b);return new Set([...r.getClientRects()].map(x=>Math.round(x.top))).size};
+const fit=()=>{const T=document.getElementById('tabs');if(!T)return;const side=matchMedia('(min-width:821px)').matches;const bs=[...T.querySelectorAll('.bt')];
+ /* للتبويبات حركة على حجم الخط؛ نوقفها وقت القياس فقط */
+ if(side){bs.forEach(b=>b.style.setProperty('transition','none','important'));requestAnimationFrame(()=>requestAnimationFrame(()=>bs.forEach(b=>b.style.removeProperty('transition'))));}
+ bs.forEach(b=>{b.style.removeProperty('font-size');b.style.removeProperty('white-space');b.style.removeProperty('line-height');b.style.removeProperty('padding-top');b.style.removeProperty('padding-bottom');b.style.removeProperty('height');b.style.removeProperty('padding-left');b.style.removeProperty('padding-right');b.style.removeProperty('box-sizing')});
+ if(!side)return;
+ bs.forEach(b=>{const I=(k,v)=>b.style.setProperty(k,v,'important');const cs=getComputedStyle(b),pl=parseFloat(cs.paddingLeft),pr=parseFloat(cs.paddingRight);const room=b.clientWidth-Math.max(2*GAP,pl+pr);const fs=parseFloat(cs.fontSize);if(tw(b)<=room)return;
+  const H=b.offsetHeight;I('box-sizing','border-box');I('height',H+'px');let f=fs;while(f>fs-1&&tw(b)>room){f-=.5;I('font-size',f+'px')}if(tw(b)<=room)return;I('font-size',fs+'px');
+  /* سطرين: نفس الارتفاع، والهامش الجانبي ١٤ */
+  I('white-space','normal');I('line-height','1.15');I('padding-left',Math.max(GAP,pl)+'px');I('padding-right',Math.max(GAP,pr)+'px');I('padding-top','2px');I('padding-bottom','2px');I('height',H+'px');
+  for(f=fs;f>=MIN;f-=.5){I('font-size',f+'px');if(lines(b)<=2&&mw(b)<=room&&th(b)<=b.clientHeight-4)break}})};
+let q=0;const later=()=>{cancelAnimationFrame(q);q=requestAnimationFrame(fit)};
+const mo=new MutationObserver(later);mo.observe(document.documentElement,{childList:true,subtree:true});
+/* تغيير الخط أو اللغة على html/body فقط، مو على التبويبات نفسها حتى لا تدور بلا نهاية */
+[document.documentElement,document.body].forEach(n=>new MutationObserver(later).observe(n,{attributes:true}));
+addEventListener('resize',later);document.fonts&&document.fonts.ready.then(later);document.fonts&&document.fonts.addEventListener&&document.fonts.addEventListener('loadingdone',later);later();
+})();
+</script>
 <script data-goatcounter="https://raghad.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
