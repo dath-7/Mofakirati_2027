@@ -5877,6 +5877,13 @@ const mo=new MutationObserver(later);mo.observe(document.documentElement,{childL
 addEventListener('resize',later);document.fonts&&document.fonts.ready.then(later);document.fonts&&document.fonts.addEventListener&&document.fonts.addEventListener('loadingdone',later);later();
 })();
 </script>
+<script>/* PART 76: حدث «أول فتح» في GoatCounter: يُرسل مرة واحدة لكل جهاز، بلا أي اسم أو رقم أو بيانات شخصية.
+   العلامة في مفتاح منفصل (mf27_gc_first) وليست داخل lp2027_v1. بدون إنترنت أو إذا العدّاد محجوب: لا شيء يحدث، ويُعاد المحاولة في الفتح التالي */
+(()=>{const K='mf27_gc_first';try{if(localStorage.getItem(K))return}catch(e){return}
+ let n=0;const t=setInterval(()=>{try{const g=window.goatcounter;
+  if(g&&typeof g.count==='function'&&navigator.onLine!==false){clearInterval(t);g.count({path:'first-open',title:'أول فتح',event:true});localStorage.setItem(K,'1')}
+  else if(++n>60)clearInterval(t)}catch(e){clearInterval(t)}},1000)})();
+</script>
 <script data-goatcounter="https://raghad.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
